@@ -1,0 +1,181 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f7">
+  <title>Pankaj Sharma | Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f5f7;
+      --card: rgba(255,255,255,.86);
+      --text: #17202b;
+      --muted: #697586;
+      --line: #e7eaf0;
+      --accent: #5d55e7;
+      --accent-soft: #eeedff;
+      --shadow: 0 24px 70px rgba(27, 36, 56, .10);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #11141b;
+      --card: rgba(27,32,43,.92);
+      --text: #f2f4fa;
+      --muted: #a1aabc;
+      --line: #303746;
+      --accent: #a69fff;
+      --accent-soft: #302e50;
+      --shadow: 0 24px 70px rgba(0,0,0,.34);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      color: var(--text);
+      background: radial-gradient(ellipse at 14% 12%, rgba(111,100,255,.12), transparent 35%),
+                  radial-gradient(ellipse at 90% 88%, rgba(65,184,173,.10), transparent 32%), var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    .card {
+      width: min(100%, 440px);
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      transition: background-color .25s ease, border-color .25s ease;
+    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; }
+    .brand { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .brand-mark { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px;
+      border: 1px solid var(--line); border-radius: 999px; color: var(--text);
+      background: transparent; font: inherit; font-size: .8rem; font-weight: 650; cursor: pointer;
+      transition: background .2s, transform .2s, border-color .2s;
+    }
+    .theme-toggle:hover { background: var(--accent-soft); transform: translateY(-1px); }
+    .theme-toggle:focus-visible, .copy-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .theme-icon { font-size: 1rem; line-height: 1; }
+    .identity { text-align: center; }
+    .avatar {
+      width: 104px; height: 104px; display: grid; place-items: center; margin: 0 auto 20px;
+      border-radius: 32px; color: white; font-size: 2rem; font-weight: 750; letter-spacing: -.06em;
+      background: linear-gradient(145deg, #7b71ff, #47b9ad); box-shadow: 0 12px 28px rgba(93,85,231,.24);
+    }
+    h1 { margin: 0; font-size: clamp(1.8rem, 7vw, 2.25rem); letter-spacing: -.055em; line-height: 1.1; }
+    .role { margin: 9px 0 0; color: var(--muted); font-size: 1rem; }
+    .status { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; padding: 7px 11px; border-radius: 999px; color: var(--muted); background: var(--page); font-size: .76rem; font-weight: 600; }
+    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #36b889; }
+    .divider { height: 1px; margin: 28px 0 24px; background: var(--line); }
+    .section-label { margin: 0 0 13px; color: var(--muted); font-size: .72rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill { padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--page); font-size: .85rem; font-weight: 650; }
+    .contact { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 26px; padding: 15px; border: 1px solid var(--line); border-radius: 16px; }
+    .email-wrap { min-width: 0; }
+    .email-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .email { overflow: hidden; color: var(--text); font-size: .88rem; text-overflow: ellipsis; white-space: nowrap; }
+    .copy-button { flex: 0 0 auto; min-width: 99px; padding: 10px 13px; border: 0; border-radius: 11px; color: white; background: #5d55e7; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; transition: transform .2s, background .2s; }
+    :root[data-theme="dark"] .copy-button { color: #17152a; background: #a69fff; }
+    .copy-button:hover { transform: translateY(-1px); }
+    .copy-button:active { transform: translateY(0); }
+    .footer { margin: 22px 0 0; color: var(--muted); text-align: center; font-size: .74rem; }
+    @media (max-width: 420px) { .card { padding: 22px 18px; border-radius: 22px; } .topbar { margin-bottom: 25px; } .contact { align-items: stretch; flex-direction: column; } .copy-button { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="profile-name">
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span> Personal profile</div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span class="theme-icon" id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span>
+      </button>
+    </div>
+    <section class="identity" aria-label="Profile">
+      <div class="avatar" aria-hidden="true">PS</div>
+      <h1 id="profile-name">Pankaj Sharma</h1>
+      <p class="role">Junior Full Stack Developer</p>
+      <span class="status">Available for new opportunities</span>
+    </section>
+    <div class="divider"></div>
+    <section aria-labelledby="skills-heading">
+      <h2 class="section-label" id="skills-heading">Technical skills</h2>
+      <div class="skills"><span class="skill">React</span><span class="skill">Node.js</span><span class="skill">MongoDB</span></div>
+    </section>
+    <section class="contact" aria-label="Contact information">
+      <div class="email-wrap"><span class="email-label">Email</span><div class="email" id="email-address">pankajsharma95290@gmail.com</div></div>
+      <button class="copy-button" id="copy-button" type="button">Copy email</button>
+    </section>
+    <p class="footer">Building thoughtful digital experiences.</p>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const themeIcon = document.getElementById('theme-icon');
+      const copyButton = document.getElementById('copy-button');
+      const emailAddress = document.getElementById('email-address').textContent.trim();
+      let copiedTimer;
+
+      let theme = 'light';
+      try { theme = localStorage.getItem('profile-theme') || 'light'; } catch (_) { /* Storage can be unavailable in private browsing. */ }
+      if (theme !== 'dark' && theme !== 'light') theme = 'light';
+
+      function applyTheme(value) {
+        root.dataset.theme = value;
+        const dark = value === 'dark';
+        themeLabel.textContent = dark ? 'Light mode' : 'Dark mode';
+        themeIcon.textContent = dark ? '☀' : '☾';
+        themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#11141b' : '#f4f5f7';
+      }
+      applyTheme(theme);
+      themeToggle.addEventListener('click', () => {
+        theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(theme);
+        try { localStorage.setItem('profile-theme', theme); } catch (_) { /* Theme still works for this visit. */ }
+      });
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        const success = document.execCommand('copy');
+        helper.remove();
+        if (!success) throw new Error('Clipboard copy was unavailable');
+      }
+      copyButton.addEventListener('click', async () => {
+        try {
+          await copyText(emailAddress);
+          copyButton.textContent = 'Copied';
+          clearTimeout(copiedTimer);
+          copiedTimer = setTimeout(() => { copyButton.textContent = 'Copy email'; }, 1800);
+        } catch (_) {
+          copyButton.textContent = 'Copy failed';
+          clearTimeout(copiedTimer);
+          copiedTimer = setTimeout(() => { copyButton.textContent = 'Copy email'; }, 1800);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+
